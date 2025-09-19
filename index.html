@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAYMENT BY LA4YOU</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0d0d0d;
+      color: #f1f1f1;
+    }
+    header {
+      background: #111;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      border-bottom: 2px solid #444;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #1a1a1a;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+    }
+    .menu {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .menu button {
+      background: #222;
+      border: none;
+      padding: 12px 25px;
+      margin: 0 5px;
+      border-radius: 8px;
+      color: #f1f1f1;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    .menu button:hover {
+      background: #444;
+    }
+    .payment-box {
+      display: none;
+      padding: 20px;
+      background: #111;
+      border-radius: 10px;
+      border: 1px solid #333;
+      text-align: center;
+    }
+    .payment-box.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .highlight {
+      color: #00ffcc;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>💳 PAYMENT PAGE</header>
+
+  <div class="container">
+    <div class="menu">
+      <button onclick="showBox('dana')">DANA</button>
+      <button onclick="showBox('qris')">QRIS</button>
+    </div>
+
+    <div id="dana" class="payment-box active">
+      <h2>Metode Pembayaran: <span class="highlight">DANA</span></h2>
+      <p>Nomor DANA: <span class="highlight">085879616788</span></p>
+      <p>Atas Nama: <span class="highlight">AKBAR</span></p>
+    </div>
+
+    <div id="qris" class="payment-box">
+      <h2>Metode Pembayaran: <span class="highlight">QRIS</span></h2>
+      <p>Untuk QRIS silakan minta langsung kepada admin.</p>
+    </div>
+  </div>
+
+  <script>
+    function showBox(id) {
+      document.querySelectorAll('.payment-box').forEach(box => {
+        box.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
